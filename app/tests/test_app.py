@@ -18,17 +18,20 @@ def test_home_returns_200(client):
     response = client.get("/")
     assert response.status_code == 200
 
+
 def test_home_returns_json(client):
     response = client.get("/")
     data = response.get_json()
     assert "message" in data
     assert data["message"] == "DevOps Lab API is running!"
 
+
 def test_health_returns_healthy(client):
     response = client.get("/health")
     assert response.status_code == 200
     data = response.get_json()
     assert data["status"] == "healthy"
+
 
 def test_info_returns_app_name(client):
     response = client.get("/info")
