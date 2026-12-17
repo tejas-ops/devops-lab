@@ -52,10 +52,12 @@ def home():
         "version": os.getenv("APP_VERSION", "1.0.0")
     })
 
+
 @app.route("/health")
 @track("/health")
 def health():
     return jsonify({"status": "healthy"}), 200
+
 
 @app.route("/info")
 @track("/info")
@@ -66,6 +68,7 @@ def info():
         "version": os.getenv("APP_VERSION", "1.0.0"),
         "secret_loaded": app.secret_key != "dev-only-insecure-key"   # never expose the value
     })
+
 
 @app.route("/metrics")
 def metrics():

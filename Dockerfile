@@ -10,8 +10,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy app source
 COPY app/ .
 
-# Run tests inside the build stage — if tests fail, image will NOT be built
-RUN pytest tests/ -v
+# Run explicitly with docker build --target builder.
+RUN python -m pytest tests/ -v
 
 
 # ---- Stage 2: Production Image ----
