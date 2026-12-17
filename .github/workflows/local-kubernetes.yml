@@ -1,0 +1,31 @@
+name: Local Kubernetes smoke test
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/local-kubernetes.yml
+      - scripts/kind-smoke.sh
+      - Dockerfile
+      - 'app/**'
+      - 'helm/devops-lab/**'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install kind
+        uses: helm/kind-action@a1b0e391336a6ee6713a0583f8c6240d70863de3 # v1.12.0
+        with:
+          install_only: true
+          version: v0.27.0
+          kubectl_version: v1.32.2
+      - name: Test rollout and rollback
+        run: bash scripts/kind-smoke.sh
